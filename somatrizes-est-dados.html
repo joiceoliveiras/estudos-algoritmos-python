@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cola de Ouro – Matrizes com NumPy (Estrutura de Dados I)</title>
+<style>
+    body {
+        font-family: "Fira Code", Consolas, monospace;
+        background: #0f172a;
+        color: #e2e8f0;
+        margin: 0;
+        padding: 2rem;
+        line-height: 1.6;
+    }
+
+    h1, h2 {
+        text-align: center;
+        color: #38bdf8;
+        margin-bottom: 1rem;
+    }
+
+    h2 {
+        color: #a5b4fc;
+        margin-top: 2.5rem;
+        border-bottom: 1px solid #334155;
+        padding-bottom: .5rem;
+    }
+
+    pre {
+        background: #1e293b;
+        color: #f1f5f9;
+        padding: 1rem;
+        border-radius: 10px;
+        overflow-x: auto;
+        border-left: 5px solid #38bdf8;
+        font-size: 0.95rem;
+        margin-top: .5rem;
+    }
+
+    .note {
+        background: #1e3a8a;
+        padding: 1rem;
+        border-radius: 10px;
+        margin: 1.5rem 0;
+        border-left: 4px solid #60a5fa;
+    }
+
+    footer {
+        text-align: center;
+        color: #64748b;
+        margin-top: 3rem;
+        font-size: 0.9rem;
+    }
+</style>
+</head>
+<body>
+
+<h1>💙 Cola de Ouro – Matrizes com NumPy (Estrutura de Dados I)</h1>
+
+<div class="note">
+    <strong>Importante:</strong> Esta cola usa <code>numpy</code> em todos os exemplos — sem listas simples.
+    Use-a para qualquer atividade do professor Talles em <b>Estrutura de Dados I</b>.
+</div>
+
+<h2>1️⃣ Criando Matrizes</h2>
+<pre><code>import numpy as np
+
+# Matriz vazia (4 linhas x 3 colunas)
+mat = np.empty((4, 3), dtype=int)
+
+# Matriz preenchida com zeros
+mat = np.zeros((3, 3), dtype=int)
+
+# Matriz preenchida com valores
+mat = np.array([[1, 2, 3],
+                [4, 5, 6],
+                [7, 8, 9]], dtype=int)
+</code></pre>
+
+<h2>2️⃣ Acesso e Escrita em Matrizes</h2>
+<pre><code># Acessar elemento (linha i, coluna j)
+print(mat[1][2])   # valor da linha 2, coluna 3
+
+# Atribuir valor
+mat[2][0] = 99
+
+# Percorrer com índices
+for i in range(mat.shape[0]):
+    for j in range(mat.shape[1]):
+        print(mat[i][j])
+
+# Forma Pythonic com np.ndindex
+for i, j in np.ndindex(mat.shape):
+    print(mat[i][j])
+</code></pre>
+
+<h2>3️⃣ Operações Comuns</h2>
+<pre><code># Soma de todos os elementos
+soma_total = np.sum(mat)
+
+# Soma por linha
+soma_linhas = np.sum(mat, axis=1)
+
+# Soma por coluna
+soma_colunas = np.sum(mat, axis=0)
+
+# Valor máximo e mínimo
+maximo = np.max(mat)
+minimo = np.min(mat)
+</code></pre>
+
+<h2>4️⃣ Leitura e Escrita com Matrizes</h2>
+<pre><code># Leitura de dados e conversão em matriz
+import numpy as np
+
+n = int(input())  # número de elementos
+valores = np.array(list(map(int, input().split())), dtype=int)
+print(valores)
+</code></pre>
+
+<h2>5️⃣ Exemplo: Soma de Matrizes</h2>
+<pre><code>import numpy as np
+
+A = np.array([[1, 2],
+              [3, 4]], dtype=int)
+
+B = np.array([[5, 6],
+              [7, 8]], dtype=int)
+
+C = A + B
+print(C)
+</code></pre>
+
+<h2>6️⃣ Exemplo: Multiplicação de Matrizes</h2>
+<pre><code># Multiplicação de matrizes (A x B)
+C = np.dot(A, B)
+print(C)
+</code></pre>
+
+<h2>7️⃣ Exemplo: Procurar um valor</h2>
+<pre><code>valor = 5
+existe = np.isin(valor, mat)
+print("Existe?", existe)
+</code></pre>
+
+<h2>8️⃣ Problema: Divisão do Território (Tombólia)</h2>
+<pre><code>import numpy as np
+
+n = int(input())
+a = np.array(list(map(int, input().split())), dtype=int)
+
+total = np.sum(a)
+soma = 0
+
+for i in range(len(a)):
+    soma += a[i]
+    if soma * 2 == total:
+        print(i + 1)
+        break
+</code></pre>
+
+<h2>9️⃣ Problema: Mergulhadores (OBI 2012)</h2>
+<pre><code>import sys
+import numpy as np
+
+for linha in sys.stdin:
+    n, r = map(int, linha.split())
+    retornaram = np.array(list(map(int, input().split())), dtype=int)
+
+    todos = np.arange(1, n + 1)
+    faltantes = np.setdiff1d(todos, retornaram)
+
+    if faltantes.size == 0:
+        print("*")
+    else:
+        print(*faltantes)
+</code></pre>
+
+<h2>🔟 Dicas Finais</h2>
+<pre><code># Tamanho da matriz
+print(mat.shape)  # (linhas, colunas)
+
+# Criar matriz identidade
+id_mat = np.eye(4, dtype=int)
+
+# Transposta
+transposta = mat.T
+</code></pre>
+<a href="cheetsheet-algoritmos.html"style='color:white;  '><strong>Algoritmos</strong></a>
+<footer>📘 Cola de Ouro – Matrizes com NumPy | Feito por Joice 💻 | Estrutura de Dados I – 2025</footer>
+
+</body>
+</html>
