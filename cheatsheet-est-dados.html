@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cola de Ouro – Modelos Prontos Beecrowd (Python)</title>
+<style>
+    body {
+        font-family: "Fira Code", Consolas, monospace;
+        background: #0f172a;
+        color: #e2e8f0;
+        margin: 0;
+        padding: 2rem;
+        line-height: 1.6;
+    }
+
+    h1, h2 {
+        text-align: center;
+        color: #38bdf8;
+        margin-bottom: 1rem;
+    }
+
+    h2 {
+        color: #a5b4fc;
+        margin-top: 2.5rem;
+        border-bottom: 1px solid #334155;
+        padding-bottom: .5rem;
+    }
+
+    p {
+        margin: .5rem 0;
+    }
+
+    pre {
+        background: #1e293b;
+        color: #f1f5f9;
+        padding: 1rem;
+        border-radius: 10px;
+        overflow-x: auto;
+        border-left: 5px solid #38bdf8;
+        font-size: 0.95rem;
+        margin-top: .5rem;
+    }
+
+    code {
+        font-family: "Fira Code", Consolas, monospace;
+    }
+
+    .highlight {
+        color: #34d399;
+        font-weight: bold;
+    }
+
+    .note {
+        background: #1e3a8a;
+        padding: 1rem;
+        border-radius: 10px;
+        margin: 1.5rem 0;
+        border-left: 4px solid #60a5fa;
+    }
+
+    footer {
+        text-align: center;
+        color: #64748b;
+        margin-top: 3rem;
+        font-size: 0.9rem;
+    }
+</style>
+</head>
+<body>
+
+<h1>💛 Cola de Ouro – Modelos Prontos Beecrowd (Python)</h1>
+
+<div class="note">
+    <strong>Dica:</strong> Use esta cola para lembrar as estruturas principais durante provas e desafios.
+    Tudo aqui segue o padrão do Beecrowd e pode ser copiado direto para o código.
+</div>
+
+<h2>1️⃣ Leitura de Dados</h2>
+<pre><code># Leitura simples
+n = int(input())
+
+# Vários números na mesma linha
+valores = list(map(int, input().split()))
+
+# Leitura até EOF (fim de arquivo)
+import sys
+for linha in sys.stdin:
+    dados = list(map(int, linha.split()))
+</code></pre>
+
+<h2>2️⃣ Estruturas de Repetição</h2>
+<pre><code>for i in range(5):
+    print(i)
+
+n = int(input())
+for i in range(n):
+    x = int(input())
+    print(x)
+
+while n != 0:
+    n = int(input())
+</code></pre>
+
+<h2>3️⃣ Listas (Vetores)</h2>
+<pre><code>n = int(input())
+v = [int(x) for x in input().split()]
+
+print(sum(v))
+print(max(v))
+print(min(v))
+</code></pre>
+
+<h2>4️⃣ Matrizes</h2>
+<pre><code>linhas, colunas = map(int, input().split())
+mat = [list(map(int, input().split())) for _ in range(linhas)]
+
+for i in range(linhas):
+    for j in range(colunas):
+        print(mat[i][j], end=" ")
+    print()
+</code></pre>
+
+<h2>5️⃣ Busca e Contagem</h2>
+<pre><code>x = int(input())
+contador = v.count(x)
+print(contador)
+
+if x in v:
+    print("Existe")
+else:
+    print("Não existe")
+</code></pre>
+
+<h2>6️⃣ Cálculos Parciais</h2>
+<pre><code>total = sum(v)
+soma = 0
+for i, num in enumerate(v):
+    soma += num
+    if soma * 2 == total:
+        print("Posição de divisão:", i + 1)
+        break
+</code></pre>
+
+<h2>7️⃣ Ordenação e Filtros</h2>
+<pre><code>v.sort()
+
+pares = [x for x in v if x % 2 == 0]
+impares = [x for x in v if x % 2 != 0]
+</code></pre>
+
+<h2>8️⃣ Dicionários</h2>
+<pre><code>alunos = {"Joice": 9.5, "Ana": 8.0}
+for nome, nota in alunos.items():
+    print(nome, nota)
+</code></pre>
+
+<h2>9️⃣ Funções</h2>
+<pre><code>def soma_lista(lista):
+    return sum(lista)
+
+def busca(lista, valor):
+    for i, v in enumerate(lista):
+        if v == valor:
+            return i
+    return -1
+</code></pre>
+
+<h2>🔟 Modelos Prontos Beecrowd</h2>
+
+<h3>✅ Soma até EOF</h3>
+<pre><code>while True:
+    try:
+        n = int(input())
+        valores = list(map(int, input().split()))
+        print(sum(valores))
+    except EOFError:
+        break
+</code></pre>
+
+<h3>✅ Divisão do Território</h3>
+<pre><code>n = int(input())
+a = list(map(int, input().split()))
+total = sum(a)
+soma = 0
+for i, v in enumerate(a):
+    soma += v
+    if soma * 2 == total:
+        print(i + 1)
+        break
+</code></pre>
+
+<h3>✅ Mergulhadores</h3>
+<pre><code>import sys
+for linha in sys.stdin:
+    n, r = map(int, linha.split())
+    retornaram = list(map(int, input().split()))
+    todos = set(range(1, n + 1))
+    faltantes = sorted(todos - set(retornaram))
+    if not faltantes:
+        print("*")
+    else:
+        print(*faltantes)
+</code></pre>
+<a href="somatrizes-est-dados.html"style='color:white;  '><strong>Matrizes</strong></a>
+<footer>Feito por Joice 💻 | Cola de Ouro Python – Beecrowd 2025</footer>
+
+</body>
+</html>
